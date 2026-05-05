@@ -98,7 +98,12 @@ const actualizarUsuario = (req, res) => {
     // 3. Llama a usuarioService.actualizarUsuario(id, value)
     // 4. Si el usuario NO existe, responde con sendError(res, 'Usuario no encontrado', 404)
     // 5. Si el usuario EXISTE, responde con sendSuccess(res, usuarioActualizado, 'Usuario actualizado')
-    
+    req.body = updateUsuarioSchema.validate();
+    const id = req.params.id();
+    const usuario = usuarioService.actualizarUsuario(id,usuarios);
+    if(usuario){
+      sendSuccess(res, usuario, 'Usuario actualizado');
+    } else sendError(res, 'Usuario no encontrado', 404);
   } catch (error) {
     return sendError(res, 'Error al actualizar usuario', 500);
   }

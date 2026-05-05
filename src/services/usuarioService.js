@@ -34,6 +34,7 @@ const crearUsuario = (datosUsuario) => {
 const obtenerTodosLosUsuarios = () => {
   // Ayudita: Solo retorna el array de usuarios
   // Hazlo simple: return usuarios;
+  return usuarios;
 };
 
 /**
@@ -45,6 +46,7 @@ const obtenerTodosLosUsuarios = () => {
 const obtenerUsuarioPorId = (id) => {
   // Ayudita: Usa .find() para buscar en el array
   // Ejemplo: usuarios.find(usuario => usuario.id === parseInt(id))
+  return usuarios.find(usuarios => usuarios.id == id);
 };
 
 /**
@@ -60,6 +62,16 @@ const actualizarUsuario = (id, datosActualizados) => {
   // 2. Si no existe, retorna null
   // 3. Si existe, actualiza los campos: usuarios[index] = { ...usuarios[index], ...datosActualizados }
   // 4. Retorna el usuario actualizado
+  const usuario = usuarios.findIndex(usuarios => usuarios.id ==id);
+  if(usuario){
+    if(datosActualizados.nombre)
+      usuario.nombre = datosActualizados.nombre;
+    if(datosActualizados.apellido)
+      usuario.apellido = datosActualizados.apellido;
+    if(datosActualizados.email)
+      usuario.email = datosActualizados.email;
+    return usuario;
+  } else return null;
 };
 
 /**
